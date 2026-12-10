@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NightSearch</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #100d1c, #24143e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 46px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .logo span {
+      color: #a78bfa;
+    }
+
+    .subtitle {
+      color: #c4bdd5;
+      margin-bottom: 32px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 35px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #574477;
+      background: #1b1530;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #a78bfa;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 0 22px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7442df;
+    }
+
+    h2 {
+      text-align: left;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .link-card {
+      display: block;
+      text-decoration: none;
+      text-align: left;
+      padding: 20px;
+      background: #211936;
+      border: 1px solid #403054;
+      border-radius: 14px;
+      color: white;
+      transition: 0.2s;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      border-color: #a78bfa;
+    }
+
+    .link-card strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
+
+    .link-card small {
+      color: #c4bdd5;
+    }
+
+    footer {
+      margin-top: 32px;
+      color: #a69bb9;
+      font-size: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        font-size: 36px;
+      }
+
+      .search-box button {
+        padding: 0 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="logo">Night<span>Search</span></div>
+    <p class="subtitle">
+      Your space for learning, searching, and creating.
+    </p>
+
+    <form class="search-box" id="searchForm">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search the web..."
+        aria-label="Search the web"
+        required
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <h2>Quick Links</h2>
+
+    <div class="links">
+      <a class="link-card"
+         href="https://www.google.com/"
+         target="_blank" rel="noopener noreferrer">
+        <strong>Google</strong>
+        <small>Search for information</small>
+      </a>
+
+      <a class="link-card"
+         href="https://www.khanacademy.org/"
+         target="_blank" rel="noopener noreferrer">
+        <strong>Khan Academy</strong>
+        <small>Practice school subjects</small>
+      </a>
+
+      <a class="link-card"
+         href="https://www.w3schools.com/"
+         target="_blank" rel="noopener noreferrer">
+        <strong>W3Schools</strong>
+        <small>Learn HTML, CSS, and JavaScript</small>
+      </a>
+
+      <a class="link-card"
+         href="https://scratch.mit.edu/"
+         target="_blank" rel="noopener noreferrer">
+        <strong>Scratch</strong>
+        <small>Create games and animations</small>
+      </a>
+    </div>
+
+    <footer>
+      NightSearch · A simple homepage for your everyday web tools
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const query = searchInput.value.trim();
+
+      if (query) {
+        const searchURL =
+          "https://www.google.com/search?q=" +
+          encodeURIComponent(query);
+
+        window.open(searchURL, "_blank", "noopener,noreferrer");
+      }
+    });
+  </script>
+</body>
+</html>
