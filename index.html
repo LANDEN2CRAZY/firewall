@@ -15,14 +15,13 @@
     body {
       margin: 0;
       min-height: 100vh;
+      padding: 25px;
       font-family: Arial, sans-serif;
       color: white;
       background: linear-gradient(135deg, #100d1c, #24143e);
-      padding: 25px;
     }
 
     .container {
-      width: 100%;
       max-width: 1100px;
       margin: auto;
     }
@@ -35,7 +34,6 @@
     .logo {
       font-size: 46px;
       font-weight: bold;
-      margin-bottom: 10px;
     }
 
     .logo span {
@@ -44,38 +42,37 @@
 
     .subtitle {
       color: #c4bdd5;
-      margin-bottom: 25px;
+      margin-top: 12px;
     }
 
     .search-box {
       display: flex;
       gap: 10px;
-      margin-bottom: 25px;
+      margin: 25px 0;
     }
 
     input {
       flex: 1;
       min-width: 0;
       padding: 16px;
-      border-radius: 12px;
       border: 1px solid #574477;
+      border-radius: 12px;
       background: #1b1530;
       color: white;
       font-size: 16px;
-      outline: none;
     }
 
     input:focus {
-      border-color: #a78bfa;
+      outline: 2px solid #a78bfa;
     }
 
     button {
+      padding: 13px 20px;
       border: none;
-      border-radius: 12px;
-      padding: 14px 22px;
+      border-radius: 10px;
       background: #8b5cf6;
       color: white;
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
     }
 
@@ -85,7 +82,7 @@
 
     h2 {
       font-size: 19px;
-      margin: 25px 0 15px;
+      margin: 28px 0 15px;
     }
 
     .links {
@@ -95,20 +92,18 @@
     }
 
     .link-card {
-      display: block;
-      text-decoration: none;
-      text-align: left;
-      padding: 18px;
+      padding: 20px;
       background: #211936;
       border: 1px solid #403054;
       border-radius: 14px;
       color: white;
+      text-decoration: none;
       transition: 0.2s;
     }
 
     .link-card:hover {
-      transform: translateY(-3px);
       border-color: #a78bfa;
+      transform: translateY(-3px);
     }
 
     .link-card strong {
@@ -131,15 +126,18 @@
 
     .browser-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      color: #c4bdd5;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      color: #e5ddf5;
     }
 
-    .browser-bar button {
-      padding: 9px 14px;
+    .browser-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     #webFrame {
@@ -154,18 +152,17 @@
       color: #c4bdd5;
       font-size: 13px;
       line-height: 1.6;
-      margin-top: 15px;
+      margin-top: 14px;
     }
 
     footer {
       text-align: center;
       margin-top: 30px;
-      padding: 15px;
       color: #a69bb9;
       font-size: 12px;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 750px) {
       .links {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -173,23 +170,23 @@
       .logo {
         font-size: 36px;
       }
-
-      #webFrame {
-        height: 450px;
-      }
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 450px) {
       body {
         padding: 14px;
+      }
+
+      .links {
+        grid-template-columns: 1fr;
       }
 
       .search-box button {
         padding: 12px;
       }
 
-      .links {
-        grid-template-columns: 1fr;
+      #webFrame {
+        height: 450px;
       }
     }
   </style>
@@ -202,7 +199,7 @@
       <div class="logo">Night<span>Search</span></div>
 
       <p class="subtitle">
-        Search, explore, and open your favorite websites.
+        Your space to search, explore, and learn.
       </p>
     </header>
 
@@ -213,6 +210,7 @@
         id="searchInput"
         placeholder="Enter a website, like example.com"
         aria-label="Website address"
+        autocomplete="url"
         required
       >
 
@@ -245,7 +243,7 @@
          target="_blank"
          rel="noopener noreferrer">
         <strong>W3Schools</strong>
-        <small>Learn to code</small>
+        <small>Learn web development</small>
       </a>
 
       <a class="link-card"
@@ -258,17 +256,23 @@
 
     </div>
 
-    <!-- Embedded webpage viewer -->
+    <!-- Website viewer -->
     <h2>Webpage Viewer</h2>
 
     <div class="browser">
 
       <div class="browser-bar">
-        <span id="pageStatus">Ready to open a website</span>
+        <span id="pageStatus">Enter a website address above.</span>
 
-        <button type="button" id="reloadButton">
-          Reload
-        </button>
+        <div class="browser-buttons">
+          <button type="button" id="newTabButton">
+            Open in New Tab
+          </button>
+
+          <button type="button" id="reloadButton">
+            Reload
+          </button>
+        </div>
       </div>
 
       <iframe
@@ -281,9 +285,9 @@
     </div>
 
     <p class="notice">
-      Some websites do not allow themselves to be displayed inside
-      another website. If a page does not load, try opening it directly
-      in a new tab or contact your school administrator if it is blocked.
+      Some websites block embedded viewing. If a website does not appear
+      here, try Open in New Tab. This page cannot override school network
+      restrictions or a website's security settings.
     </p>
 
     <footer>
@@ -293,37 +297,108 @@
   </main>
 
   <script>
-    
-const form = document.getElementById("searchForm");
-const searchInput = document.getElementById("searchInput");
-const webFrame = document.getElementById("webFrame");
+    const form = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const webFrame = document.getElementById("webFrame");
+    const pageStatus = document.getElementById("pageStatus");
+    const newTabButton = document.getElementById("newTabButton");
+    const reloadButton = document.getElementById("reloadButton");
 
-form.addEventListener("submit", function(event) {
-  event.preventDefault();
+    let currentAddress = "";
 
-  let address = searchInput.value.trim();
+    // Check and prepare the website address
+    function getWebsiteAddress() {
+      let address = searchInput.value.trim();
 
-  if (!address) return;
+      if (!address) {
+        pageStatus.textContent = "Enter a website address first.";
+        return null;
+      }
 
-  if (!/^https?:\/\//i.test(address)) {
-    address = "https://" + address;
-  }
+      if (!/^https?:\/\//i.test(address)) {
+        address = "https://" + address;
+      }
 
-  try {
-    const url = new URL(address);
+      try {
+        const url = new URL(address);
 
-    if (!["https:", "http:"].includes(url.protocol)) {
-      return;
+        if (
+          url.protocol !== "https:" &&
+          url.protocol !== "http:"
+        ) {
+          pageStatus.textContent = "Enter a valid web address.";
+          return null;
+        }
+
+        return url.href;
+      } catch (error) {
+        pageStatus.textContent = "That address is not valid.";
+        return null;
+      }
     }
 
-    webFrame.src = url.href;
-  } catch {
-    alert("Enter a valid website address.");
-  }
-});
+    // Display the website inside the viewer
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
 
+      const address = getWebsiteAddress();
+
+      if (!address) {
+        return;
+      }
+
+      currentAddress = address;
+      pageStatus.textContent = "Trying to open " +
+        new URL(address).hostname + "...";
+
+      webFrame.src = address;
+    });
+
+    // Open the entered website directly in a new tab
+    newTabButton.addEventListener("click", function() {
+      const address = getWebsiteAddress();
+
+      if (!address) {
+        return;
+      }
+
+      currentAddress = address;
+
+      const newWindow = window.open(
+        address,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+      if (newWindow) {
+        pageStatus.textContent = "Website opened in a new tab.";
+      } else {
+        pageStatus.textContent =
+          "The new tab may have been blocked by your browser.";
+      }
+    });
+
+    // Reload the current website
+    reloadButton.addEventListener("click", function() {
+      if (!currentAddress) {
+        pageStatus.textContent = "Enter a website address first.";
+        return;
+      }
+
+      pageStatus.textContent = "Reloading webpage...";
+      webFrame.src = currentAddress;
+    });
+
+    // Report when the iframe fires its load event.
+    // This does not confirm that the page content is visible.
+    webFrame.addEventListener("load", function() {
+      if (currentAddress) {
+        pageStatus.textContent =
+          "Viewer finished loading. If blank, try Open in New Tab.";
+      }
     });
   </script>
 </body>
 </html>
+
 
