@@ -293,60 +293,35 @@
   </main>
 
   <script>
-    const form = document.getElementById("searchForm");
-    const searchInput = document.getElementById("searchInput");
-    const webFrame = document.getElementById("webFrame");
-    const pageStatus = document.getElementById("pageStatus");
-    const reloadButton = document.getElementById("reloadButton");
+    
+const form = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const webFrame = document.getElementById("webFrame");
 
-    // Open the entered website inside the viewer
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-      let address = searchInput.value.trim();
+  let address = searchInput.value.trim();
 
-      if (!address) {
-        return;
-      }
+  if (!address) return;
 
-      // Add HTTPS when no protocol is entered
-      if (!/^https?:\/\//i.test(address)) {
-        address = "https://" + address;
-      }
+  if (!/^https?:\/\//i.test(address)) {
+    address = "https://" + address;
+  }
 
-      try {
-        const url = new URL(address);
+  try {
+    const url = new URL(address);
 
-        if (
-          url.protocol !== "https:" &&
-          url.protocol !== "http:"
-        ) {
-          pageStatus.textContent = "Please enter a valid web address.";
-          return;
-        }
+    if (!["https:", "http:"].includes(url.protocol)) {
+      return;
+    }
 
-        pageStatus.textContent = "Opening " + url.hostname + "...";
-        webFrame.src = url.href;
+    webFrame.src = url.href;
+  } catch {
+    alert("Enter a valid website address.");
+  }
+});
 
-      } catch (error) {
-        pageStatus.textContent = "Invalid website address.";
-      }
-    });
-
-    // Reload the current webpage
-    reloadButton.addEventListener("click", function() {
-      if (webFrame.src !== "about:blank") {
-        webFrame.src = webFrame.src;
-        pageStatus.textContent = "Reloading webpage...";
-      }
-    });
-
-    // Update the status when the frame loads.
-    // This does not guarantee the website itself loaded successfully.
-    webFrame.addEventListener("load", function() {
-      if (webFrame.src !== "about:blank") {
-        pageStatus.textContent = "Webpage opened or loading finished.";
-      }
     });
   </script>
 </body>
